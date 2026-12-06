@@ -54,9 +54,9 @@ A self-hosted monitoring dashboard modeled after btop that puts all of my machin
 
 ### [Local AI assistant](https://github.com/SaiAnumula/local-ai-assistant)
 
-Benchmarks, architecture notes, and sanitized telemetry from running the Hermes agent with local open-weight models. I retired standalone Ollama in November 2026 and benchmarked Inkling 2 Mini on llama.cpp Vulkan alongside Ornith 1.5 35B and Qwen3.6 35B on PolyStrata. The local PolyStrata setup is paused, so daily Hermes runs on hosted inference.
+Benchmarks, architecture notes, and sanitized telemetry from running the Hermes agent with local open-weight models. Daily local inference runs Qwen4 35B-A3B (`UD-IQ4_XS`) at 128K context on upstream llama.cpp Vulkan, with MTP depth 1, 20 CPU expert layers, and a CPU-resident vision projector.
 
-- Re-tuned the stack after a failed RAM stick dropped the desktop from 32 GB to 24 GB by moving the KV cache to `q8_0`, cutting context from 128K to 64K, and testing under production systemd memory limits
+- Tested Qwen4 35B-A3B IQ4_XS at 128K context on a 16 GB RX 9070 and 24 GB RAM: 45.52 tok/s median decode, 116K-token retrieval pass (0.127 s cached TTFT), and 78.4/100 on `everyday-convo-v1` versus 59.4/100 for Qwen3.6
 - Harness covering prefill speed, decode throughput, long-context recall, tool-call reliability, and calendar JSON output
 - Logs RAM, swap, memory pressure, and VRAM on every benchmark run
 - CI runs the test suite against a mock Ollama server alongside `shellcheck`, `ruff`, and a secret scan
