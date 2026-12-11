@@ -23,7 +23,7 @@ I learn by running systems I use every day. Most of my time goes into Linux serv
 
 | Environment | Technologies | Purpose |
 |---|---|---|
-| Primary server | Ubuntu Server, Docker | Always-on Plex, Jellyfin, and Immich for the household |
+| Primary server | Ubuntu Server, Docker | Always-on Jellyfin and Immich for the household |
 | Main desktop | CachyOS, RX 9070 (16 GB), 24 GB DDR4 | Daily Linux system, local AI testing, and on-demand game hosting |
 | Laptop node | Ubuntu, Intel i3 | Runs smaller game servers and background jobs when needed |
 | Remote access | Tailscale | Private admin access between approved devices without opening management ports |
@@ -36,10 +36,10 @@ I learn by running systems I use every day. Most of my time goes into Linux serv
 
 My homelab is where I practice Linux administration, Docker, networking, storage, and troubleshooting.
 
-- Docker Compose setups for Plex, Jellyfin, and Immich, split into one file per service
+- Docker Compose setups for Jellyfin and Immich, split into one file per service
 - Tailscale for private administration, with a single Playit port forwarded for game servers
 - GitHub Actions CI that validates Compose files and rejects unpinned image tags
-- Backup and restore docs written for a second-machine restore test
+- Backup and restore docs with a dated log of restore drills
 
 The architecture, sanitized configs, and design notes are in the [homelab repository](https://github.com/SaiAnumula/homelab).
 
