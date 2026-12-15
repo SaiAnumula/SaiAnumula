@@ -49,8 +49,10 @@ A self-hosted monitoring dashboard modeled after btop that puts all of my machin
 
 - Lightweight Python telemetry agent per host built with the standard library only
 - Tracks CPU, GPU, VRAM, memory, disk, temperatures, Docker containers, and systemd services
+- Live view refreshed every second with per-core CPU load, history graphs, and the busiest processes
 - Reports SMART drive health when `smartctl` is installed and marks stale readings when a host drops off
 - React frontend served by a standalone Python server over LAN or Tailscale
+- Blocks DNS rebinding by checking the `Host` header against private addresses and allowed names, with an optional shared token for agents
 
 ### [Local AI assistant](https://github.com/SaiAnumula/local-ai-assistant)
 
@@ -119,6 +121,8 @@ For a class project, I built a working NAS on a Raspberry Pi 5 and recorded a wa
 - Evaluating local models on PolyStrata and llama.cpp (Inkling 2 Mini, Ornith 1.5 35B, Qwen) on 24 GB RAM / 16 GB VRAM
 - Expanding Prometheus, Grafana, and Loki coverage across my machines ([backup and restore runbook](https://github.com/SaiAnumula/homelab/blob/main/docs/backup-and-restore.md))
 - Practicing network segmentation, host firewalls, and secret management outside of classwork
+
+On the side, I also maintain [linux-as-x3](https://github.com/SaiAnumula/linux-as-x3), a GTK4 app for the Attack Shark X3 mouse's battery, DPI, polling rate, and click settings on Linux.
 
 ---
 
