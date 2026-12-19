@@ -23,9 +23,9 @@ I learn by running systems I use every day. Most of my time goes into Linux serv
 
 | Environment | Technologies | Purpose |
 |---|---|---|
-| Primary server | Ubuntu Server, Docker | Always-on Jellyfin and Immich for the household |
-| Main desktop | CachyOS, RX 9070 (16 GB), 24 GB DDR4 | Daily Linux system, local AI testing, and on-demand game hosting |
-| Laptop node | Ubuntu, Intel i3 | Runs smaller game servers and background jobs when needed |
+| Primary server | Ubuntu Server 26.04 LTS, Docker | Always-on Jellyfin and Immich for the household, plus Homepage, Wallos, and my Mission Control dashboard |
+| Main desktop | CachyOS, RX 9070 (16 GB), 24 GB DDR4 | Daily Linux system and local AI testing |
+| Laptop node | Ubuntu, Intel i3 | Runs background jobs when needed |
 | Remote access | Tailscale | Private admin access between approved devices without opening management ports |
 | Monitoring | Prometheus, Grafana, Loki, Alloy | Host metrics, container telemetry, and log collection across machines |
 | Hardware builds | Custom PCs, Raspberry Pi | Desktop, server, and NAS builds |
@@ -37,9 +37,10 @@ I learn by running systems I use every day. Most of my time goes into Linux serv
 My homelab is where I practice Linux administration, Docker, networking, storage, and troubleshooting.
 
 - Docker Compose setups for Jellyfin and Immich, split into one file per service
-- Tailscale for private administration, with a single Playit port forwarded for game servers
+- Every service and admin page reachable only over Tailscale. I retired the Playit tunnel I used for game servers, so the home router forwards no ports
+- Retired Plex in December 2026 after running it alongside Jellyfin to test a full switch
 - GitHub Actions CI that validates Compose files and rejects unpinned image tags
-- Backup and restore docs with a dated log of restore drills
+- restic backups with an off-site copy, a weekly verify job, and a dated log of quarterly restore drills
 
 The architecture, sanitized configs, and design notes are in the [homelab repository](https://github.com/SaiAnumula/homelab).
 
